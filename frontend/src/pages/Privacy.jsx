@@ -1,7 +1,7 @@
 import React from "react";
 import { CONTACT_EMAIL } from "../config/site";
 
-const EFFECTIVE_DATE = "November 15, 2026";
+const EFFECTIVE_DATE = "December 3, 2026";
 const mail = <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>;
 
 export default function Privacy() {
@@ -51,10 +51,20 @@ export default function Privacy() {
           <li>A database provider, which stores contact form enquiries.</li>
           <li>Google, which provides our email and the advertising tag described above, and Calendly, as described above.</li>
         </ul>
-        <p>We may also disclose information when the law requires it.</p>
+        <p>We may also disclose information when the law requires it, as described below.</p>
+
+        <h2 id="government-requests">Requests from public authorities</h2>
+        <p>We disclose information to a government body or law enforcement agency only when the law requires us to, and we follow these steps for every request.</p>
+        <ul>
+          <li>We review each request to check that it is lawful, that it comes from an authority entitled to make it, and that it follows the correct legal process.</li>
+          <li>We challenge a request we consider unlawful, overbroad or not properly made, and we use the legal remedies available to us.</li>
+          <li>We disclose only the minimum information the request requires.</li>
+          <li>We keep a record of each request, our response, the legal reasoning behind it and who handled it.</li>
+          <li>Unless the law forbids it, we tell the business whose customer the request concerns before we disclose anything, and the business may tell its customer.</li>
+        </ul>
 
         <h2>How long we keep it</h2>
-        <p>Conversation records do not expire automatically. We keep them until you or the business asks us to delete them. Website enquiries also do not expire automatically. We keep them until we delete them.</p>
+        <p>Conversation records do not expire automatically. We keep them until you or the business asks us to delete them. Website enquiries also do not expire automatically. We keep them until we delete them. If you unsend a message you sent to a business, we delete our copy of it when Meta tells us.</p>
 
         <h2 id="data-deletion">How to delete your data</h2>
         <p>Email {mail} with the subject “Delete my data”. Tell us which business you messaged, the Facebook or Instagram account you used, and roughly when you wrote, so we can find your conversation. You can also ask the business, which will pass your request to us.</p>
