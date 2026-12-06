@@ -6,7 +6,7 @@ import "./functional.css";
 
 const SOLUTIONS = [
   { to: "/solutions/reduce-workload", label: "Reduce workload" },
-  { to: "/solutions/increase-conversion", label: "Win more customers" },
+  { to: "/solutions/increase-conversion", label: "Conversion Agents" },
 ];
 const LINKS = [
   { to: "/", label: "Home" },

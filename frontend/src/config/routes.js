@@ -34,8 +34,8 @@ export const PUBLIC_ROUTES = {
     description: "Reduce routine admin in your jewelry business. Connect customer records, order updates, repair enquiries, and follow-ups with custom AI from Ackra.",
   },
   "/solutions/increase-conversion": {
-    title: "Customer Enquiries & Bookings for Jewelers | Ackra AI",
-    description: "Help jewelry customers ask about pieces, book consultations, and follow up on quotes. AI handles routine conversations with your team’s support.",
+    title: "Conversion Agents for Jewelers | Ackra AI",
+    description: "Capture every customer enquiry across calls, texts, and web chat. Ackra’s Conversion Agents log requests, book consultations, and follow up for your jewelry team.",
   },
 };
 

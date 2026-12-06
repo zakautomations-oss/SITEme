@@ -14,9 +14,9 @@ const CAPABILITIES = [
     },
   },
   {
-    label: "Customer conversations",
-    title: "Turn interest into a conversation.",
-    text: "Answer questions about pieces using your product information, arrange consultations, and follow up after an enquiry. Available by phone, text, or web chat, with your team handling personal recommendations.",
+    label: "Conversion Agents",
+    title: "Capture every customer enquiry.",
+    text: "Ackra’s infrastructure connects calls, texts, and web chat to your customer records. Our agents log each enquiry, book consultations, and follow up on open questions.",
   },
   {
     label: "Custom projects",

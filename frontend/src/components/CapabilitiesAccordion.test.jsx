@@ -9,24 +9,24 @@ describe("capabilities accordion", () => {
   it("starts with operations expanded and includes custom projects after the existing services", () => {
     render(<CapabilitiesAccordion />);
     expect(screen.getAllByRole("button").map((button) => button.textContent)).toEqual([
-      "Business automation", "Customer conversations", "Custom projects",
+      "Business automation", "Conversion Agents", "Custom projects",
     ]);
     expect(screen.getByRole("button", { name: "Business automation" })).toHaveAttribute("aria-expanded", "true");
     expect(screen.getAllByRole("region")).toHaveLength(1);
     expect(screen.getByRole("region", { name: "Business automation" })).toHaveTextContent("Keep customer records, order details, and repair updates in step with your existing tools. AI handles routine updates and flags anything your jewelry team needs to review.");
-    expect(screen.getByText("Answer questions about pieces using your product information, arrange consultations, and follow up after an enquiry. Available by phone, text, or web chat, with your team handling personal recommendations.")).not.toBeVisible();
+    expect(screen.getByText("Ackra’s infrastructure connects calls, texts, and web chat to your customer records. Our agents log each enquiry, book consultations, and follow up on open questions.")).not.toBeVisible();
   });
 
   it("opens a panel on click, closes the previous panel, and supports collapsing all", async () => {
     render(<CapabilitiesAccordion />);
-    const conversational = screen.getByRole("button", { name: "Customer conversations" });
-    await userEvent.click(conversational);
-    expect(conversational).toHaveAttribute("aria-expanded", "true");
+    const conversionAgents = screen.getByRole("button", { name: "Conversion Agents" });
+    await userEvent.click(conversionAgents);
+    expect(conversionAgents).toHaveAttribute("aria-expanded", "true");
     expect(screen.getByRole("button", { name: "Business automation" })).toHaveAttribute("aria-expanded", "false");
     expect(screen.getAllByRole("region")).toHaveLength(1);
-    expect(screen.getByRole("region", { name: "Customer conversations" })).toHaveTextContent("Answer questions about pieces using your product information, arrange consultations, and follow up after an enquiry. Available by phone, text, or web chat, with your team handling personal recommendations.");
-    await userEvent.click(conversational);
-    expect(conversational).toHaveAttribute("aria-expanded", "false");
+    expect(screen.getByRole("region", { name: "Conversion Agents" })).toHaveTextContent("Ackra’s infrastructure connects calls, texts, and web chat to your customer records. Our agents log each enquiry, book consultations, and follow up on open questions.");
+    await userEvent.click(conversionAgents);
+    expect(conversionAgents).toHaveAttribute("aria-expanded", "false");
     expect(screen.queryByRole("region")).not.toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: "Custom projects" }));
     expect(screen.getAllByRole("region")).toHaveLength(1);
@@ -38,14 +38,14 @@ describe("capabilities accordion", () => {
     const user = userEvent.setup();
     screen.getByRole("button", { name: "Business automation" }).focus();
     await user.keyboard("{ArrowRight}");
-    const conversational = screen.getByRole("button", { name: "Customer conversations" });
-    expect(conversational).toHaveFocus();
-    expect(conversational).toHaveAttribute("aria-expanded", "false");
+    const conversionAgents = screen.getByRole("button", { name: "Conversion Agents" });
+    expect(conversionAgents).toHaveFocus();
+    expect(conversionAgents).toHaveAttribute("aria-expanded", "false");
     await user.keyboard("{Enter}");
-    expect(conversational).toHaveAttribute("aria-expanded", "true");
-    expect(conversational).toHaveFocus();
+    expect(conversionAgents).toHaveAttribute("aria-expanded", "true");
+    expect(conversionAgents).toHaveFocus();
     await user.keyboard(" ");
-    expect(conversational).toHaveAttribute("aria-expanded", "false");
+    expect(conversionAgents).toHaveAttribute("aria-expanded", "false");
     await user.keyboard("{End}");
     expect(screen.getByRole("button", { name: "Custom projects" })).toHaveFocus();
     await user.keyboard("{Enter}");
@@ -82,11 +82,11 @@ describe("capabilities accordion", () => {
     const accordion = screen.getByTestId("capabilities-accordion");
     // Hydration must not fade out content that was already readable in HTML.
     expect(accordion).not.toHaveAttribute("data-interacted");
-    const conversational = screen.getByRole("button", { name: "Customer conversations" });
+    const conversionAgents = screen.getByRole("button", { name: "Conversion Agents" });
     const custom = screen.getByRole("button", { name: "Custom projects" });
     const operations = screen.getByRole("button", { name: "Business automation" });
 
-    await user.click(conversational);
+    await user.click(conversionAgents);
     await user.click(custom);
     await user.click(operations);
     expect(operations).toHaveFocus();
@@ -110,7 +110,7 @@ describe("capabilities accordion", () => {
     render(<><CapabilitiesAccordion /><CapabilitiesAccordion /></>);
     const ids = [...document.querySelectorAll(".capabilities-accordion [id]")].map((element) => element.id);
     expect(new Set(ids).size).toBe(ids.length);
-    const buttons = screen.getAllByRole("button", { name: "Customer conversations" });
+    const buttons = screen.getAllByRole("button", { name: "Conversion Agents" });
     fireEvent.click(buttons[0]);
     expect(buttons[0]).toHaveAttribute("aria-expanded", "true");
     expect(buttons[1]).toHaveAttribute("aria-expanded", "false");

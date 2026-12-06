@@ -56,8 +56,8 @@ export default function Home() {
             <span className="panel-link">Reduce workload <ArrowUpRight aria-hidden="true" /></span>
           </Link>
           <Link to="/solutions/increase-conversion" className="solution-panel solution-panel-accent">
-            <div><h3>From first enquiry<br />to a store visit.</h3><p>Help customers ask about a piece, arrange a consultation, or follow up on a quote. Keep the conversation going in store and online.</p></div>
-            <span className="panel-link">Win more customers <ArrowUpRight aria-hidden="true" /></span>
+            <div><h3>Follow up on<br />every enquiry.</h3><p>When a customer asks about a piece, the agent records what caught their eye and helps arrange a viewing. Your team has the details when they visit.</p></div>
+            <span className="panel-link">Conversion Agents <ArrowUpRight aria-hidden="true" /></span>
           </Link>
         </div>
       </section>
