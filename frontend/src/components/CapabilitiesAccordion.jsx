@@ -6,6 +6,15 @@ import "./CapabilitiesAccordion.css";
 
 const CAPABILITIES = [
   {
+    label: "Conversion Agents",
+    title: "Turn more enquiries into sales.",
+    text: "When a shopper calls, texts, or starts a web chat, your agent records which piece caught their eye, offers a viewing, and follows up if they’re still deciding.",
+    image: "jewelry-showroom",
+    alt: "A selection of jewelry on a velvet tray in a showroom",
+    to: "/solutions/increase-conversion",
+    action: "Explore Conversion Agents",
+  },
+  {
     label: "Business automation",
     title: "Keep orders and updates moving.",
     text: "Keep customer records, order details, and repair updates in step with your existing tools. AI handles routine updates and flags anything your jewelry team needs to review.",
@@ -13,15 +22,6 @@ const CAPABILITIES = [
     alt: "Gold and silver rings beside a jeweler’s loupe and tools on a stone workbench",
     to: "/solutions/reduce-workload",
     action: "Explore business automation",
-  },
-  {
-    label: "Conversion Agents",
-    title: "Capture every customer enquiry.",
-    text: "Ackra’s infrastructure connects calls, texts, and web chat to your customer records. Our agents log each enquiry, book consultations, and follow up on open questions.",
-    image: "jewelry-showroom",
-    alt: "A selection of jewelry on a velvet tray in a showroom",
-    to: "/solutions/increase-conversion",
-    action: "Explore Conversion Agents",
   },
   {
     label: "Custom projects",

@@ -31,7 +31,7 @@ export default function Home() {
       <section ref={heroRef} className="home-hero site-container">
         <div className="hero-copy">
           <h1 className="max-w-6xl">Exceptional jewelry.<br /><span>An experience to match.</span></h1>
-          <p className="hero-description">Ackra builds and manages AI assistants for jewelers. They answer questions about your pieces, book consultations, and keep customers updated on orders and repairs.</p>
+          <p className="hero-description">Ackra builds and manages AI for jewelers. Our Conversion Agents help turn interest into sales, while our assistants keep customers updated on orders and repairs.</p>
           <div className="hero-actions">
             <BookingLink testId="hero-cta-book" />
             <Link to="/services" data-testid="hero-cta-services" className="button button-secondary">How it works <ArrowRight aria-hidden="true" size={17} /></Link>
@@ -56,7 +56,7 @@ export default function Home() {
             <span className="panel-link">Reduce workload <ArrowUpRight aria-hidden="true" /></span>
           </Link>
           <Link to="/solutions/increase-conversion" className="solution-panel solution-panel-accent">
-            <div><h3>Follow up on<br />every enquiry.</h3><p>When a customer asks about a piece, the agent records what caught their eye and helps arrange a viewing. Your team has the details when they visit.</p></div>
+            <div><h3>Follow up on<br />every lead.</h3><p>A shopper tries on a ring and wants time to decide. Your agent checks in, answers any new questions, and offers a second fitting.</p></div>
             <span className="panel-link">Conversion Agents <ArrowUpRight aria-hidden="true" /></span>
           </Link>
         </div>

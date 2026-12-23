@@ -35,7 +35,7 @@ export const PUBLIC_ROUTES = {
   },
   "/solutions/increase-conversion": {
     title: "Conversion Agents for Jewelers | Ackra AI",
-    description: "Capture every customer enquiry across calls, texts, and web chat. Ackra’s Conversion Agents log requests, book consultations, and follow up for your jewelry team.",
+    description: "Turn more enquiries into jewelry sales. Ackra’s Conversion Agents answer product questions, book showroom visits, and follow up on quotes.",
   },
 };
 
