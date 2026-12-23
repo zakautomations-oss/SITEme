@@ -1,5 +1,5 @@
 import React, { Suspense, useEffect, useRef, useState } from "react";
-import { Routes, Route, useLocation, useNavigate } from "react-router-dom";
+import { Routes, Route, useLocation, useNavigate, useNavigationType } from "react-router-dom";
 import Navigation from "./components/Navigation";
 import Footer from "./components/Footer";
 import AppErrorBoundary from "./components/AppErrorBoundary";
@@ -78,19 +78,26 @@ export function RouteMeta() {
 
 function RouteFocus({ previousPath, onPageReady }) {
   const { pathname, hash, key } = useLocation();
+  // POP includes the initial render and Back/Forward. Re-selecting the current
+  // page through a link is a PUSH or REPLACE, even when the URL is identical.
+  const explicitNavigation = useNavigationType() !== "POP";
   useEffect(() => {
     const changed = previousPath.current !== pathname;
     previousPath.current = pathname;
     if (hash) {
       let id;
       try { id = decodeURIComponent(hash.slice(1)); } catch { id = null; }
-      if (id) document.getElementById(id)?.scrollIntoView();
-    } else if (changed) {
+      const target = id && document.getElementById(id);
+      if (target) {
+        target.scrollIntoView();
+        if (changed && explicitNavigation) target.focus({ preventScroll: true });
+      }
+    } else if (changed || explicitNavigation) {
       window.scrollTo({ top: 0, left: 0, behavior: "instant" });
       document.getElementById("main")?.focus({ preventScroll: true });
     }
     onPageReady(pathname);
-  }, [pathname, hash, key, onPageReady]);
+  }, [pathname, hash, key, explicitNavigation, onPageReady]);
   return null;
 }
 

@@ -31,7 +31,7 @@ export default function Home() {
       <section ref={heroRef} className="home-hero site-container">
         <div className="hero-copy">
           <h1 className="max-w-6xl">Exceptional jewelry.<br /><span>An experience to match.</span></h1>
-          <p className="hero-description">Answer product enquiries, book consultations, and keep customers updated on orders and repairs. Custom AI for jewelry stores, brands, and online jewelers. Built and managed by Ackra.</p>
+          <p className="hero-description">Ackra builds and manages AI assistants for jewelers. They answer questions about your pieces, book consultations, and keep customers updated on orders and repairs.</p>
           <div className="hero-actions">
             <BookingLink testId="hero-cta-book" />
             <Link to="/services" data-testid="hero-cta-services" className="button button-secondary">How it works <ArrowRight aria-hidden="true" size={17} /></Link>
@@ -43,7 +43,7 @@ export default function Home() {
       <section className="home-chapter site-container" aria-labelledby="capabilities-heading">
         <div className="home-section-heading">
           <h2 id="capabilities-heading" className="section-title">Built around<br />the jewelry business.</h2>
-          <p className="section-intro">From a first question about a piece to an update on a custom order, we connect the information your team needs to give customers a useful answer.</p>
+          <p className="section-intro">Is a ring available in another size? Is a repair ready for pickup? Your assistant checks your records for an answer and brings in your team when a request needs a personal touch.</p>
         </div>
         <CapabilitiesAccordion />
       </section>

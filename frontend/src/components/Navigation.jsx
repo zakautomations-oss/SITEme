@@ -108,9 +108,9 @@ export default function Navigation() {
             {solOpen && (
               <div id="solutions-navigation" data-testid="nav-solutions-menu" className="solutions-menu">
                 {SOLUTIONS.map((solution) => (
-                  <Link key={solution.to} to={solution.to} data-testid={`nav-solutions-${solution.to.split("/").pop()}`}>
+                  <NavLink key={solution.to} to={solution.to} onClick={() => setSolOpen(false)} data-testid={`nav-solutions-${solution.to.split("/").pop()}`}>
                     {solution.label}<ArrowUpRight size={16} strokeWidth={1.6} aria-hidden="true" />
-                  </Link>
+                  </NavLink>
                 ))}
               </div>
             )}

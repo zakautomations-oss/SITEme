@@ -98,19 +98,33 @@
   object-position: center 55%;
 }
 
+.capabilities-image-wrap .jewelry-showroom {
+  object-position: center 78%;
+}
+
+.capabilities-image-wrap .jewelry-orders {
+  object-position: center 47%;
+}
+
 .capabilities-copy h3 {
-  max-width: 20ch;
+  text-wrap: balance;
   font-size: clamp(28px, 3vw, 38px);
   line-height: 1.1;
   letter-spacing: -.035em;
 }
 
 .capabilities-copy p {
-  max-width: 43ch;
+  max-width: 55ch;
+  text-wrap: pretty;
   margin-top: 18px;
   color: var(--muted);
   font-size: 16px;
   line-height: 1.7;
+}
+
+.capabilities-copy .text-link {
+  margin-top: 14px;
+  min-height: 44px;
 }
 
 @media (min-width: 1024px) {
@@ -171,10 +185,6 @@
 
   .capabilities-content {
     padding: 0 30px 34px;
-  }
-
-  .capabilities-panel:not(:first-child) .capabilities-content {
-    padding-top: 120px;
   }
 
   .capabilities-image-wrap {

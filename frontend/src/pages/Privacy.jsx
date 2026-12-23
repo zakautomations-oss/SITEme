@@ -66,7 +66,7 @@ export default function Privacy() {
         <h2>How long we keep it</h2>
         <p>Conversation records do not expire automatically. We keep them until you or the business asks us to delete them. Website enquiries also do not expire automatically. We keep them until we delete them. If you unsend a message you sent to a business, we delete our copy of it when Meta tells us.</p>
 
-        <h2 id="data-deletion">How to delete your data</h2>
+        <h2 id="data-deletion" tabIndex={-1}>How to delete your data</h2>
         <p>Email {mail} with the subject “Delete my data”. Tell us which business you messaged, the Facebook or Instagram account you used, and roughly when you wrote, so we can find your conversation. You can also ask the business, which will pass your request to us.</p>
         <p>We delete your messages, your contact record and anything the assistant noted about you within 30 days of your request, including copies used to improve the business’s assistant. We confirm when it is done, by email to the address you wrote from, or through the business if your request came through it. We keep a record that the request was made and carried out, any request you made to stop receiving messages, and a log of events in the conversation. That log holds our internal identifiers, times and codes, and may include the text of automatic messages we sent you and short notes made by staff. Deleted records remain in encrypted backups until those backups expire, up to 14 days later.</p>
 

@@ -3,11 +3,16 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { MemoryRouter, StaticRouter } from "react-router-dom";
 import CapabilitiesAccordion from "./CapabilitiesAccordion";
+
+function renderAccordion() {
+  return render(<MemoryRouter><CapabilitiesAccordion /></MemoryRouter>);
+}
 
 describe("capabilities accordion", () => {
   it("starts with operations expanded and includes custom projects after the existing services", () => {
-    render(<CapabilitiesAccordion />);
+    renderAccordion();
     expect(screen.getAllByRole("button").map((button) => button.textContent)).toEqual([
       "Business automation", "Conversion Agents", "Custom projects",
     ]);
@@ -18,7 +23,7 @@ describe("capabilities accordion", () => {
   });
 
   it("opens a panel on click, closes the previous panel, and supports collapsing all", async () => {
-    render(<CapabilitiesAccordion />);
+    renderAccordion();
     const conversionAgents = screen.getByRole("button", { name: "Conversion Agents" });
     await userEvent.click(conversionAgents);
     expect(conversionAgents).toHaveAttribute("aria-expanded", "true");
@@ -34,7 +39,7 @@ describe("capabilities accordion", () => {
   });
 
   it("supports Enter, Space, arrow keys, Home and End without moving focus into hidden content", async () => {
-    render(<CapabilitiesAccordion />);
+    renderAccordion();
     const user = userEvent.setup();
     screen.getByRole("button", { name: "Business automation" }).focus();
     await user.keyboard("{ArrowRight}");
@@ -58,15 +63,21 @@ describe("capabilities accordion", () => {
     expect(screen.getByRole("button", { name: "Business automation" })).toHaveFocus();
     await user.keyboard("{ArrowLeft}");
     expect(screen.getByRole("button", { name: "Custom projects" })).toHaveFocus();
-    expect(document.querySelectorAll('.capabilities-panel:not([open]) .capabilities-content :is(a, button, input, [tabindex="0"])')).toHaveLength(0);
+    expect(screen.getAllByRole("link")).toHaveLength(1);
+    await user.tab();
+    expect(screen.getByRole("link", { name: "Discuss a custom project" })).toHaveFocus();
   });
 
   it("provides native disclosures with all copy in server-rendered HTML", () => {
-    const markup = renderToStaticMarkup(<CapabilitiesAccordion />);
+    const markup = renderToStaticMarkup(<StaticRouter location="/"><CapabilitiesAccordion /></StaticRouter>);
     const document = new DOMParser().parseFromString(markup, "text/html");
     expect(document.querySelectorAll("details")).toHaveLength(3);
     expect(document.querySelectorAll("details[open]")).toHaveLength(1);
     expect(document.querySelectorAll("summary[aria-expanded]")).toHaveLength(0);
+    expect([...document.querySelectorAll("details a")].map(link => link.getAttribute("href"))).toEqual([
+      "/solutions/reduce-workload", "/solutions/increase-conversion", "/contact",
+    ]);
+    expect(document.querySelectorAll('details img[alt]:not([alt=""])[loading="lazy"]')).toHaveLength(3);
     expect(document.querySelector("[data-interacted]")).toBeNull();
     expect(document.body.textContent).not.toContain("Review follow-ups");
     expect(document.body.textContent).not.toContain("Ask customers for honest reviews and bring service issues to the right person.");
@@ -77,7 +88,7 @@ describe("capabilities accordion", () => {
   });
 
   it("keeps only the latest disclosure accessible when switched before an entrance finishes", async () => {
-    render(<CapabilitiesAccordion />);
+    renderAccordion();
     const user = userEvent.setup();
     const accordion = screen.getByTestId("capabilities-accordion");
     // Hydration must not fade out content that was already readable in HTML.
@@ -107,7 +118,7 @@ describe("capabilities accordion", () => {
   });
 
   it("keeps identifiers independent if more than one accordion is mounted", () => {
-    render(<><CapabilitiesAccordion /><CapabilitiesAccordion /></>);
+    render(<MemoryRouter><CapabilitiesAccordion /><CapabilitiesAccordion /></MemoryRouter>);
     const ids = [...document.querySelectorAll(".capabilities-accordion [id]")].map((element) => element.id);
     expect(new Set(ids).size).toBe(ids.length);
     const buttons = screen.getAllByRole("button", { name: "Conversion Agents" });

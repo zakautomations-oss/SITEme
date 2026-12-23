@@ -2,7 +2,7 @@ import React from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { Link, MemoryRouter } from "react-router-dom";
+import { createMemoryRouter, Link, MemoryRouter, RouterProvider } from "react-router-dom";
 import App from "./App";
 import DesignFeature from "./components/DesignFeature";
 
@@ -18,7 +18,7 @@ vi.mock("./pages/Home", () => ({
 vi.mock("./pages/Services", () => ({
   default: function ProcessFixture() {
     if (loading.process) throw loading.process;
-    return <><h1>Process fixture</h1><section id="step-02"><h2>Second process step</h2></section></>;
+    return <><h1>Process fixture</h1><section id="step-02" tabIndex={-1}><h2>Second process step</h2></section></>;
   },
 }));
 vi.mock("./pages/WebsiteAppDesign", () => ({
@@ -80,6 +80,26 @@ describe("App route scroll and focus", () => {
     expect(anchorCalls).toHaveLength(0);
   });
 
+  it.each(["footer-link-home", "nav-logo"])("returns to the top and focuses main when selecting %s on Home", async (testId) => {
+    renderApp();
+    await screen.findByRole("heading", { name: "Home fixture" });
+    await userEvent.click(screen.getByTestId(testId));
+    expect(window.scrollTo).toHaveBeenCalledExactlyOnceWith({ top: 0, left: 0, behavior: "instant" });
+    expect(screen.getByRole("main")).toHaveFocus();
+  });
+
+  it("leaves same-page scroll restoration to the browser on Back and Forward", async () => {
+    const router = createMemoryRouter([{ path: "*", element: <App /> }], { initialEntries: ["/", "/?from=search"] });
+    render(<RouterProvider router={router} />);
+    await screen.findByRole("heading", { name: "Home fixture" });
+    await act(() => router.navigate(-1));
+    expect(router.state.location.search).toBe("");
+    await act(() => router.navigate(1));
+    expect(router.state.location.search).toBe("?from=search");
+    expect(window.scrollTo).not.toHaveBeenCalled();
+    expect(screen.getByRole("main")).not.toHaveFocus();
+  });
+
   it("keeps the general design offering accessible from home without a header tab", async () => {
     renderApp();
     await screen.findByRole("heading", { name: "Home fixture" });
@@ -119,7 +139,7 @@ describe("App route scroll and focus", () => {
     expect(scrollCalls).toEqual([{ options: { top: 0, left: 0, behavior: "instant" }, heading: "Process fixture" }]);
   });
 
-  it("scrolls cross-route hash links to the actual target after its content is ready", async () => {
+  it("scrolls and focuses cross-route hash links after the destination is ready", async () => {
     const user = userEvent.setup();
     renderApp();
     await screen.findByRole("heading", { name: "Home fixture" });
@@ -133,6 +153,7 @@ describe("App route scroll and focus", () => {
     await screen.findByRole("heading", { name: "Second process step" });
     await waitFor(() => expect(anchorCalls).toEqual([document.getElementById("step-02")]));
     expect(anchorCalls[0].isConnected).toBe(true);
+    expect(anchorCalls[0]).toHaveFocus();
     expect(window.scrollTo).not.toHaveBeenCalled();
   });
 

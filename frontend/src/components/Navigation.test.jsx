@@ -88,6 +88,15 @@ describe("navigation controls", () => {
     expect(screen.queryByTestId("nav-solutions-menu")).not.toBeInTheDocument();
   });
 
+  it("marks the current solution and closes the menu when it is selected again", async () => {
+    render(<MemoryRouter initialEntries={["/solutions/increase-conversion"]}><Navigation /></MemoryRouter>);
+    await userEvent.click(screen.getByTestId("nav-solutions-toggle"));
+    const link = screen.getByTestId("nav-solutions-increase-conversion");
+    expect(link).toHaveAttribute("aria-current", "page");
+    await userEvent.click(link);
+    expect(screen.queryByTestId("nav-solutions-menu")).not.toBeInTheDocument();
+  });
+
   it("closes the mobile panel when keyboard focus moves into the page", async () => {
     render(<MemoryRouter><Navigation /><a href="#main">Continue reading</a></MemoryRouter>);
     await userEvent.click(screen.getByTestId("nav-mobile-toggle"));

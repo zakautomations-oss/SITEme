@@ -1,5 +1,7 @@
 import React, { useEffect, useId, useRef, useState } from "react";
-import { Minus, Plus } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ArrowRight, Minus, Plus } from "lucide-react";
+import { EditorialImage } from "./PageElements";
 import "./CapabilitiesAccordion.css";
 
 const CAPABILITIES = [
@@ -7,21 +9,28 @@ const CAPABILITIES = [
     label: "Business automation",
     title: "Keep orders and updates moving.",
     text: "Keep customer records, order details, and repair updates in step with your existing tools. AI handles routine updates and flags anything your jewelry team needs to review.",
-    image: {
-      src: "/images/jewelry-workbench-960.jpg",
-      srcSet: "/images/jewelry-workbench-640.jpg 640w, /images/jewelry-workbench-960.jpg 960w, /images/jewelry-workbench-1440.jpg 1440w",
-      alt: "Gold and silver rings beside a jeweler’s loupe and tools on a stone workbench",
-    },
+    image: "jewelry-workbench",
+    alt: "Gold and silver rings beside a jeweler’s loupe and tools on a stone workbench",
+    to: "/solutions/reduce-workload",
+    action: "Explore business automation",
   },
   {
     label: "Conversion Agents",
     title: "Capture every customer enquiry.",
     text: "Ackra’s infrastructure connects calls, texts, and web chat to your customer records. Our agents log each enquiry, book consultations, and follow up on open questions.",
+    image: "jewelry-showroom",
+    alt: "A selection of jewelry on a velvet tray in a showroom",
+    to: "/solutions/increase-conversion",
+    action: "Explore Conversion Agents",
   },
   {
     label: "Custom projects",
     title: "Built around the way you sell.",
     text: "Connect the steps behind custom orders, repair requests, or trade enquiries. We build around your jewelry business and agree on which decisions stay with your team.",
+    image: "jewelry-orders",
+    alt: "A gold necklace in an open box on a packing desk",
+    to: "/contact",
+    action: "Discuss a custom project",
   },
 ];
 
@@ -33,6 +42,12 @@ export default function CapabilitiesAccordion({ className = "" }) {
   const [hydrated, setHydrated] = useState(false);
   const [hasInteracted, setHasInteracted] = useState(false);
   useEffect(() => { setHydrated(true); }, []);
+  useEffect(() => {
+    // Closing a taller panel above can move the newly opened summary behind the header.
+    if (hasInteracted && active !== null && window.matchMedia?.("(max-width: 1023px)").matches) {
+      summaries.current[active]?.scrollIntoView({ block: "nearest", behavior: "instant" });
+    }
+  }, [active, hasInteracted]);
 
   const toggle = (index) => {
     setHasInteracted(true);
@@ -55,7 +70,7 @@ export default function CapabilitiesAccordion({ className = "" }) {
 
   return (
     <div className={`capabilities-accordion ${className}`} data-testid="capabilities-accordion" data-interacted={hasInteracted ? "true" : undefined}>
-      {CAPABILITIES.map(({ label, title, text, image }, index) => {
+      {CAPABILITIES.map(({ label, title, text, image, alt, to, action }, index) => {
         const expanded = active === index;
         const summaryId = `${id}-capability-${index}`;
         const panelId = `${summaryId}-panel`;
@@ -88,23 +103,14 @@ export default function CapabilitiesAccordion({ className = "" }) {
               </span>
             </summary>
             <div id={panelId} role="region" aria-labelledby={summaryId} className="capabilities-content" hidden={hydrated ? !expanded : undefined}>
-              {image && (
-                <div className="capabilities-image-wrap">
-                  <img
-                    src={image.src}
-                    srcSet={image.srcSet}
-                    sizes="(max-width: 767px) calc(100vw - 88px), (max-width: 1023px) calc(100vw - 128px), 748px"
-                    alt={image.alt}
-                    width="960"
-                    height="720"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-              )}
+              <div className="capabilities-image-wrap">
+                <EditorialImage name={image} className={image} alt={alt}
+                  sizes="(max-width: 767px) calc(100vw - 88px), (max-width: 1023px) calc(100vw - 128px), 748px" />
+              </div>
               <div className="capabilities-copy">
                 <h3>{title}</h3>
                 <p>{text}</p>
+                <Link className="text-link" to={to}>{action}<ArrowRight size={16} aria-hidden="true" /></Link>
               </div>
             </div>
           </details>

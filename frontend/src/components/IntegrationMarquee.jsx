@@ -9,7 +9,7 @@ export default function IntegrationMarquee() {
   useEffect(() => setReady(true), []);
   return (
     <section className={`home-integrations site-container ${ready ? "is-ready" : ""} ${paused ? "is-paused" : ""}`} aria-label="Integrations">
-      <p>Built around <br />your existing tools.</p>
+      <p>Connects with <br />your existing tools.</p>
       <div className="integration-window"><div className="integration-track">
         {[0, 1].map(copy => <ul key={copy} className={`integration-group ${copy ? "integration-copy" : ""}`} aria-hidden={copy ? "true" : undefined}>{integrations.map(([slug, name]) => <li key={slug}><img src={`/brands/${slug}.svg`} alt="" width="25" height="25" loading="lazy" /><span>{name}</span></li>)}</ul>)}
       </div></div>

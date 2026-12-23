@@ -1,7 +1,7 @@
 .home-page .home-hero{grid-template-columns:1.12fr 1fr;gap:40px;padding-block:82px;min-height:660px}
 .home-page .hero-copy h1{font-size:clamp(3rem,4.6vw,4rem);font-weight:500;line-height:1.04;letter-spacing:-.045em;white-space:normal}
 .home-page .hero-copy h1 span{color:var(--muted)}
-.home-page .hero-description{max-width:41ch;font-size:1.05rem;margin-top:30px}
+.home-page .hero-description{max-width:41ch;font-size:1.05rem;margin-top:30px;text-wrap:pretty}
 .home-page .hero-actions{margin-top:34px}
 .hero-media{overflow:visible}
 .home-page .hero-image{aspect-ratio:1.05;object-position:center;transition:transform .8s cubic-bezier(.2,.65,.3,1)}
@@ -19,11 +19,10 @@
 .home-chapter{padding-block:120px}
 @media screen and (prefers-reduced-motion:no-preference){
  /* Separate scale/translate preserve existing card hover transforms. */
- @keyframes home-scroll-reveal{
-  from{opacity:0;scale:.975;translate:0 12px}
-  to{opacity:1;scale:1;translate:0 0}
- }
- .home-page [data-scroll-reveal="pending"]{opacity:0;scale:.975;translate:0 12px}
+ @keyframes home-scroll-reveal{to{opacity:1;scale:1;translate:0 0}}
+ .home-page [data-scroll-reveal]{opacity:0;scale:.975;translate:0 12px}
+ /* Focusing a tab finishes the reveal. Keep it under the pointer through mouseup. */
+ .home-page .design-showcase[data-scroll-reveal]{scale:1;translate:0 0}
  .home-page [data-scroll-reveal="revealing"]{animation:home-scroll-reveal 750ms cubic-bezier(.2,0,0,1) both}
 }
 .home-section-heading{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end;margin-bottom:46px}
@@ -78,10 +77,14 @@
 .home-closing-details>div{flex-shrink:0}
 @media(prefers-reduced-motion:no-preference){
  @keyframes integration-travel{to{transform:translateX(-50%)}}
+ .home-integrations.is-ready .integration-window{container-type:inline-size}
  .home-integrations.is-ready .integration-track{animation:integration-travel 38s linear infinite}
+ /* Each half of the loop must fill the window, including on wide screens. */
+ .home-integrations.is-ready .integration-group{min-width:100cqw;justify-content:space-around;padding-inline:24px}
  .home-integrations.is-ready .integration-copy{display:flex}
  .home-integrations.is-ready .integration-pause{display:inline-flex}
- .home-integrations:is(.is-paused,:hover,:focus-within) .integration-track{animation-play-state:paused}
+ .home-integrations.is-paused .integration-track{animation-play-state:paused}
+ @media(hover:hover){.integration-window:hover .integration-track{animation-play-state:paused}}
 }
 @media(prefers-reduced-motion:reduce){
  .home-integrations{grid-template-columns:190px minmax(0,1fr)}
@@ -126,7 +129,7 @@
  .home-integrations{grid-template-columns:minmax(0,1fr) 44px;gap:18px 12px;padding-block:23px}
  .home-integrations>p{grid-column:1 / -1;font-size:.86rem}
  .home-integrations>p br{display:none}
- .integration-group{gap:35px;padding-right:35px}
+ @media(prefers-reduced-motion:no-preference){.home-integrations.is-ready .integration-group{gap:36px;padding-inline:18px}}
  .integration-group li{font-size:.93rem;gap:10px}
  .integration-group img{width:23px;height:23px}
  .home-outcomes{padding-top:0}

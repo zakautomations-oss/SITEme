@@ -22,6 +22,8 @@ afterEach(() => vi.unstubAllGlobals());
 describe("contact submission", () => {
   it("rejects blank and over-limit fields before sending, and preserves the field order", async () => {
     render(<Contact />);
+    expect(screen.getByTestId("contact-form").querySelector('a[href^="mailto:"]')).toBeNull();
+    expect(screen.getByTestId("contact-input-name")).toBeEnabled();
     expect([...document.querySelectorAll("input, textarea")].map((input) => input.name)).toEqual(["name", "email", "phone", "company", "message", "website"]);
     fireEvent.change(screen.getByTestId("contact-input-name"), { target: { value: "   " } });
     await userEvent.click(screen.getByTestId("contact-submit"));
@@ -74,6 +76,19 @@ describe("contact submission", () => {
     await userEvent.click(screen.getByTestId("contact-submit"));
     expect(await screen.findByTestId("contact-success")).toBeVisible();
     expect(window.gtag).toHaveBeenCalledTimes(1);
+  });
+
+  it.each(["<html>Unavailable</html>", null, { id: "  " }, { id: 42 }])("keeps the draft when a successful HTTP response has no valid receipt (%j)", async (data) => {
+    axios.post.mockResolvedValueOnce({ data });
+    render(<Contact />);
+    fill();
+    await userEvent.click(screen.getByTestId("contact-submit"));
+    expect(await screen.findByRole("alert")).toHaveTextContent("confirm");
+    expect(screen.queryByTestId("contact-success")).not.toBeInTheDocument();
+    expect(screen.getByTestId("contact-input-message")).toHaveValue(valid.message);
+    expect(screen.getByTestId("contact-input-email")).toHaveValue(valid.email);
+    expect(screen.getByTestId("contact-submit")).toBeEnabled();
+    expect(window.gtag).not.toHaveBeenCalled();
   });
 
   it("keeps the draft and offers direct email when the request times out", async () => {

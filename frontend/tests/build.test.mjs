@@ -4,6 +4,7 @@ import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { JSDOM } from "jsdom";
 import { createPreviewServer } from "../scripts/preview.mjs";
+import { CONTACT_EMAIL } from "../src/config/site.js";
 
 let server;
 let origin;
@@ -47,6 +48,18 @@ for (const path of paths) {
     dom.window.close();
   });
 }
+
+test("before hydration the contact form offers email and keeps personal details out of the URL", async () => {
+  const dom = new JSDOM(await (await fetch(origin + "/contact")).text());
+  const form = dom.window.document.querySelector('[data-testid="contact-form"]');
+  assert.equal(form.method, "post");
+  assert.ok(form.querySelector("fieldset").disabled);
+  assert.ok(form.querySelector('button[type="submit"]').disabled);
+  assert.deepEqual([...new dom.window.FormData(form).keys()], []);
+  assert.equal(form.querySelector("a").href, "mailto:" + CONTACT_EMAIL);
+  assert.equal(form.querySelector('a[href="/privacy"]').target, "_blank");
+  dom.window.close();
+});
 
 test("deep links preserve the three current process stages", async () => {
   const dom = new JSDOM(await (await fetch(origin + "/services")).text());
@@ -122,7 +135,7 @@ test("admin starts with a noindex shell and never renders stored submissions", a
   dom.window.close();
 });
 
-test("preview negotiates text compression and serves WebP with its image MIME type", async () => {
+test("preview negotiates text compression and serves WebP and JPEG images with their MIME types", async () => {
   for (const encoding of ["br", "gzip"]) {
     const response = await fetch(origin + "/", { headers: { "Accept-Encoding": encoding } });
     assert.equal(response.headers.get("content-encoding"), encoding);
@@ -133,6 +146,11 @@ test("preview negotiates text compression and serves WebP with its image MIME ty
   assert.equal(plain.headers.get("content-encoding"), null);
   const image = await fetch(origin + "/images/systems-640.webp");
   assert.equal(image.headers.get("content-type"), "image/webp");
+  for (const photo of ["workbench", "showroom", "orders"]) {
+    const response = await fetch(origin + "/images/jewelry-" + photo + "-960.jpg");
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get("content-type"), "image/jpeg");
+  }
 });
 
 test("the sitemap has exactly the public routes and no admin entry", async () => {
