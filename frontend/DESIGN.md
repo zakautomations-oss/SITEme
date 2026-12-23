@@ -8,7 +8,8 @@ Ackra builds and manages custom AI for jewelry stores, showrooms, brands, and on
 - Semantic light and dark colors live in `src/index.css`. Components use surface, text, muted, accent, line, error, and success tokens. Control borders are independently calibrated for contrast in `functional.css`.
 - Corners are 4px. Content is capped at 1240px. Mobile side margins are 20px, falling to 16px at the smallest breakpoint.
 - Page content uses layer 10, the header and its menus layer 40, the delayed navigation progress line layer 60, and the skip link layer 100. The fixed header is 72px high.
-- Home uses GSAP word emphasis and a pinned process introduction on desktop viewports at least 1024px wide and 700px tall. Both word colors retain readable contrast in either theme. The motion bundle loads only when those dimensions and the no-reduced-motion preference match. All triggers and observers revert on route exit or media changes. The integration marquee has an explicit pause control and a static reduced-motion fallback. Content remains visible before JavaScript loads.
+- Home uses GSAP word emphasis and a pinned process introduction on desktop viewports at least 1024px wide and 700px tall. Both word colors retain readable contrast in either theme. The motion bundle loads only when those dimensions and the no-reduced-motion preference match. All triggers and observers revert on route exit or media changes. Content remains visible before JavaScript loads.
+- The integration logos pause on hover and resume when the pointer leaves. The list stays static before JavaScript loads and when visitors prefer reduced motion. Screen readers encounter each integration once.
 
 ## Content and interactions
 
