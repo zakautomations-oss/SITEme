@@ -1,7 +1,7 @@
 import React from "react";
 import { CONTACT_EMAIL } from "../config/site";
 
-const EFFECTIVE_DATE = "December 3, 2026";
+const EFFECTIVE_DATE = "December 24, 2026";
 const mail = <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>;
 
 export default function Privacy() {
@@ -20,7 +20,8 @@ export default function Privacy() {
         <p>A business can connect its Facebook Page or Instagram professional account to Ackra. When you send that business a message on Messenger or Instagram, Meta delivers the message to us on the business’s behalf. The business decides how its conversations are handled. We act on its instructions.</p>
         <h3>What we receive and store</h3>
         <ul>
-          <li>The text of the messages you send to the business and of the replies sent to you. If you send a photo or other attachment, we record that one arrived, but we do not store the file.</li>
+          <li>The text of the messages you send to the business and of the replies sent to you. If you send a photo or other attachment, we record that one arrived and keep the link Meta gives us so staff can view it. We do not store the file itself.</li>
+          <li>If you message a business on Instagram, your profile name, username, verified status and follower count, and whether you and the business follow each other. Meta provides these so the business’s staff can see who they are replying to.</li>
           <li>The identifier Meta assigns to you for that Page or account, and the time of each message.</li>
           <li>Contact details and other information you choose to give in the conversation.</li>
           <li>Where the business turns these features on, notes the assistant takes from the conversation, such as a date or preference you mention, and contact details you type, which are stored encrypted.</li>
